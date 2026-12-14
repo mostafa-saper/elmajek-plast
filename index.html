@@ -1,1076 +1,800 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="scroll-smooth">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الماجيك بلاست | لتصنيع البلاستيك وعلب الكهرباء 7×10</title>
-    <!-- استدعاء خطوط Google Fonts العربية الاحترافية (Cairo) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- مكتبة Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- مكتبة الأيقونات Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            navy: '#0B192C',
-                            dark: '#060E1A',
-                            blue: '#1E3E62',
-                            orange: '#FF6500',
-                            amber: '#F59E0B',
-                            light: '#F8FAFC'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* نمط هندسي خفيف للخلفيات الصناعية */
-        .industrial-grid {
-            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
-        .light-grid {
-            background-image: radial-gradient(rgba(11, 25, 44, 0.06) 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-        /* تخصيص شريط التمرير */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0B192C;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #FF6500;
-            border-radius: 4px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شركة الماجيك بلاست | لتصنيع علب الكهرباء البلاستيكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #fff;
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .header-cta {
+      background-color: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .header-cta:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 3.5rem 5%;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(249, 115, 22, 0.2);
+      border: 1px solid var(--accent);
+      color: #fdba74;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 2px solid #fff;
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 3rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-visual {
+      background: #f1f5f9;
+      padding: 1.8rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.35);
+    }
+
+    .product-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-body h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .product-specs {
+      list-style: none;
+      margin: 0.8rem 0 1.2rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .product-specs li {
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .product-specs li strong {
+      color: var(--text-dark);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn-calc {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .btn-calc:hover {
+      background: #334155;
+    }
+
+    /* Calculator Section */
+    .calculator-box {
+      background: #fff;
+      border-radius: 18px;
+      border: 2px solid var(--primary);
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .calc-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .calc-item h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+      color: var(--primary);
+    }
+
+    .calc-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .calc-price-tag {
+      color: var(--accent-hover);
+      font-weight: 800;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .qty-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .qty-input {
+      width: 100%;
+      height: 38px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .item-subtotal {
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    /* Invoice Summary */
+    .invoice-summary {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .summary-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .stat-box strong {
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    .stat-box.total-money strong {
+      color: #4ade80;
+      font-size: 1.65rem;
+    }
+
+    .whatsapp-order-btn {
+      background-color: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 0.95rem 1.8rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: 0.2s;
+    }
+
+    .whatsapp-order-btn:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .phone-selector {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .phone-selector label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2.5rem 5%;
+      margin-top: 3rem;
+    }
+
+    footer h3 {
+      color: #fff;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-phones {
+      margin: 1rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-phones a {
+      color: #fdba74;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.65rem; }
+      .invoice-summary { flex-direction: column; align-items: stretch; }
+      .whatsapp-order-btn { justify-content: center; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-orange selection:text-white">
+<body>
 
-    <!-- الشريط العلوي السريع (Top Bar) -->
-    <div class="bg-brand-dark text-slate-300 text-xs sm:text-sm py-2 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center gap-4">
-                <span class="flex items-center gap-1.5 text-amber-400 font-semibold">
-                    <i class="ph-fill ph-factory text-base"></i>
-                    مصنع الماجيك بلاست للصناعات البلاستيكية ومستلزمات الكهرباء
-                </span>
-            </div>
-            <div class="flex items-center gap-4">
-                <a href="tel:01026657897" class="hover:text-white transition flex items-center gap-1 dir-ltr">
-                    <i class="ph-fill ph-phone-call text-brand-orange"></i>
-                    <span>01026657897</span>
-                </a>
-                <span class="text-slate-600">|</span>
-                <a href="tel:01126908281" class="hover:text-white transition flex items-center gap-1 dir-ltr">
-                    <i class="ph-fill ph-phone-call text-brand-orange"></i>
-                    <span>01126908281</span>
-                </a>
-            </div>
-        </div>
+  <header>
+    <div class="logo">شركة <span>الماجيك بلاست</span></div>
+    <a href="#calculator" class="header-cta">احسب فاتورتك واطلب الآن</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">تصنيع مصري بمواصفات قياسية للتجار والمقاولين</div>
+    <h1>علب الكهرباء البلاستيكية 7×10<br>متانة عالية وتعبئة كراتين جاهزة للتوريد</h1>
+    <p>نقدم لتجار الأدوات الكهربائية وشركات المقاولات تشكيلة علب الماجيك 7×10 (مفرد، مجوز رأسي، مجوز أفقي) بخامات عالية التحمل وأسعار مصنع تنافسية.</p>
+    <div class="hero-btns">
+      <a href="#calculator" class="btn-primary">حاسبة الفاتورة وطلب الجملة</a>
+      <a href="#products" class="btn-outline">استعراض الأصناف والأسعار</a>
     </div>
+  </section>
 
-    <!-- الهيدر الرئيسي (Header & Navbar) -->
-    <header class="sticky top-0 z-40 bg-brand-navy/95 backdrop-blur-md text-white shadow-lg border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- الشعار واسم الشركة -->
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-orange to-amber-500 flex items-center justify-center shadow-lg shadow-brand-orange/20 group-hover:scale-105 transition-transform">
-                        <!-- شعار هندسي لعلبة كهرباء -->
-                        <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                            <rect x="3" y="5" width="18" height="14" rx="2" />
-                            <circle cx="7" cy="12" r="1.5" fill="currentColor" />
-                            <circle cx="17" cy="12" r="1.5" fill="currentColor" />
-                            <path d="M12 5v14" stroke-dasharray="2 2" />
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">
-                            الماجيك <span class="text-brand-orange">بلاست</span>
-                        </h1>
-                        <p class="text-[11px] sm:text-xs text-slate-300 mt-1 font-medium">لتصنيع البلاستيك ومستلزمات الكهرباء</p>
-                    </div>
-                </a>
+  <main class="container">
+    <!-- Products -->
+    <section id="products">
+      <div class="section-title">
+        <h2>منتجاتنا وأسعار الكراتين</h2>
+        <p>جميع الأصناف معبأة في كراتين كرتون مقوى محكمة الإغلاق لحماية البضاعة أثناء النقل والتخزين</p>
+      </div>
 
-                <!-- روابط التنقل (Desktop) -->
-                <nav class="hidden md:flex items-center gap-7 text-sm font-bold">
-                    <a href="#home" class="text-white hover:text-brand-orange transition">الرئيسية</a>
-                    <a href="#products" class="text-slate-300 hover:text-brand-orange transition">المنتجات</a>
-                    <a href="#features" class="text-slate-300 hover:text-brand-orange transition">المميزات الفنية</a>
-                    <a href="#calculator" class="text-slate-300 hover:text-brand-orange transition flex items-center gap-1">
-                        <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-                        حاسبة الطلبات
-                    </a>
-                    <a href="#contact" class="text-slate-300 hover:text-brand-orange transition">تواصل معنا</a>
-                </nav>
-
-                <!-- زر طلب سريع + زر قائمة الموبايل -->
-                <div class="flex items-center gap-3">
-                    <a href="#calculator" class="hidden sm:inline-flex items-center gap-2 bg-brand-orange hover:bg-orange-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md shadow-brand-orange/25 transition">
-                        <i class="ph-bold ph-calculator text-lg"></i>
-                        <span>اطلب عرض سعر</span>
-                    </a>
-                    <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-white hover:bg-slate-700 transition">
-                        <i class="ph-bold ph-list text-2xl"></i>
-                    </button>
-                </div>
+      <div class="products-grid">
+        <!-- Single Box -->
+        <div class="product-card">
+          <div class="product-visual">
+            <span class="price-badge">650 ج.م / كرتونة</span>
+            <svg width="110" height="110" viewBox="0 0 120 120">
+              <rect x="25" y="15" width="70" height="90" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="4"/>
+              <rect x="35" y="25" width="50" height="70" rx="4" fill="#334155"/>
+              <circle cx="60" cy="20" r="3" fill="#f97316"/>
+              <circle cx="60" cy="100" r="3" fill="#f97316"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <h3>علبة كهرباء 7×10 مفرد</h3>
+            <ul class="product-specs">
+              <li><span>التعبئة:</span> <strong>225 قطعة / كرتونة</strong></li>
+              <li><span>سعر الكرتونة:</span> <strong>650 ج.م</strong></li>
+              <li><span>متوسط سعر القطعة:</span> <strong>2.89 ج.م</strong></li>
+              <li><span>الخامة:</span> <strong>بولي بروبلين عالي التحمل</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button class="btn-calc" onclick="addCarton('single')">+ أضف كرتونة للفاتورة</button>
             </div>
+          </div>
         </div>
 
-        <!-- قائمة الموبايل المنسدلة -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-slate-800 px-4 pt-3 pb-5 space-y-2">
-            <a href="#home" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-bold text-white bg-slate-800/60">الرئيسية</a>
-            <a href="#products" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-bold text-slate-300 hover:bg-slate-800 hover:text-white">المنتجات والكتالوج</a>
-            <a href="#features" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-bold text-slate-300 hover:bg-slate-800 hover:text-white">المميزات الفنية</a>
-            <a href="#calculator" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-bold text-brand-orange hover:bg-slate-800">حاسبة طلبات الجملة</a>
-            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-bold text-slate-300 hover:bg-slate-800 hover:text-white">تواصل معنا</a>
-        </div>
-    </header>
-
-    <!-- القسم الرئيسي (Hero Section) -->
-    <section id="home" class="relative bg-gradient-to-bl from-brand-navy via-brand-dark to-slate-950 text-white overflow-hidden industrial-grid">
-        <!-- تأثيرات إضاءة خلفية -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <!-- النصوص والأزرار -->
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-amber-400 text-xs sm:text-sm font-bold">
-                        <i class="ph-fill ph-shield-check text-brand-orange text-base"></i>
-                        <span>خامات بيور معالجة • مطابقة للمواصفات القياسية</span>
-                    </div>
-
-                    <h2 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black leading-tight text-white">
-                        جودة تتحمل أصعب الظروف.. <br>
-                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-orange to-amber-400">
-                            علب كهرباء الماجيك بلاست 7×10
-                        </span>
-                    </h2>
-
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        تصميم هندسي فائق المتانة من خامات البولي بروبلين المعالجة ضد الصدمات والحرارة، مع بروزات تثبيت قوية تضمن ثباتاً مثالياً داخل المحارة وسهولة تامة في تركيب الخراطيم والشاسيهات.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-orange hover:bg-orange-600 text-white font-extrabold px-7 py-4 rounded-xl shadow-lg shadow-brand-orange/30 transition transform hover:-translate-y-0.5">
-                            <i class="ph-bold ph-squares-four text-xl"></i>
-                            <span>تصفح المنتجات</span>
-                        </a>
-                        <a href="https://wa.me/201026657897?text=السلام%20عليكم%20شركة%20الماجيك%20بلاست،%20أرغب%20في%20الاستفسار%20عن%20أسعار%20الجملة%20لعلب%20الكهرباء%207x10" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-7 py-4 rounded-xl shadow-lg shadow-emerald-600/20 transition transform hover:-translate-y-0.5">
-                            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
-                            <span>اطلب عرض سعر / تواصل واتساب</span>
-                        </a>
-                    </div>
-
-                    <!-- شريط إحصائيات سريعة -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-xl mx-auto lg:mx-0">
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-black text-brand-orange">100%</div>
-                            <div class="text-xs sm:text-sm text-slate-400 font-semibold">خامات مقاومة للكسر</div>
-                        </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-black text-white">7×10</div>
-                            <div class="text-xs sm:text-sm text-slate-400 font-semibold">أبعاد هندسية دقيقة</div>
-                        </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-black text-amber-400">+850°C</div>
-                            <div class="text-xs sm:text-sm text-slate-400 font-semibold">مقاومة الاشتعال</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- رسم هندسي تفاعلي / بطاقة عرض المنتج الرئيسي -->
-                <div class="lg:col-span-5">
-                    <div class="relative bg-gradient-to-b from-slate-800/90 to-slate-900/95 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="px-3 py-1 rounded-lg bg-brand-orange/20 text-brand-orange text-xs font-bold">إصدار المصنع القياسي</span>
-                            <span class="text-xs text-slate-400 font-mono">MODEL: MP-710-PRO</span>
-                        </div>
-
-                        <!-- رسم SVG هندسي دقيق لعلبة كهرباء الماجيك بلاست -->
-                        <div class="bg-brand-dark/80 rounded-2xl p-6 border border-slate-800 flex flex-col items-center justify-center relative overflow-hidden">
-                            <svg class="w-full max-w-[280px] h-auto drop-shadow-2xl" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <!-- خطوط أبعاد هندسية -->
-                                <line x1="40" y1="25" x2="280" y2="25" stroke="#FF6500" stroke-width="1.5" stroke-dasharray="4 4"/>
-                                <text x="160" y="18" fill="#F59E0B" font-size="12" font-family="Cairo" font-weight="bold" text-anchor="middle">100 mm (10 سم)</text>
-                                <line x1="25" y1="45" x2="25" y2="185" stroke="#FF6500" stroke-width="1.5" stroke-dasharray="4 4"/>
-                                <text x="15" y="115" fill="#F59E0B" font-size="12" font-family="Cairo" font-weight="bold" text-anchor="middle" transform="rotate(-90 15 115)">70 mm (7 سم)</text>
-
-                                <!-- جسم العلبة الخارجي مع بروزات التثبيت -->
-                                <rect x="42" y="47" width="236" height="136" rx="12" fill="#1E3E62" stroke="#38BDF8" stroke-width="2"/>
-                                <!-- بروزات المحارة الجانبية -->
-                                <rect x="36" y="70" width="6" height="20" rx="2" fill="#FF6500"/>
-                                <rect x="36" y="140" width="6" height="20" rx="2" fill="#FF6500"/>
-                                <rect x="278" y="70" width="6" height="20" rx="2" fill="#FF6500"/>
-                                <rect x="278" y="140" width="6" height="20" rx="2" fill="#FF6500"/>
-
-                                <!-- التجويف الداخلي للعلبة -->
-                                <rect x="54" y="59" width="212" height="112" rx="8" fill="#0B192C" stroke="#64748B" stroke-width="1.5"/>
-
-                                <!-- فتحات دخول الخراطيم (16 / 20 / 23 مم) -->
-                                <circle cx="110" cy="115" r="18" fill="#162A45" stroke="#475569" stroke-width="2" stroke-dasharray="3 2"/>
-                                <circle cx="160" cy="115" r="22" fill="#162A45" stroke="#FF6500" stroke-width="2"/>
-                                <circle cx="210" cy="115" r="18" fill="#162A45" stroke="#475569" stroke-width="2" stroke-dasharray="3 2"/>
-
-                                <!-- أذن تثبيت مسامير الشاسيه -->
-                                <path d="M54 103 H72 V127 H54 Z" fill="#FF6500"/>
-                                <circle cx="64" cy="115" r="3.5" fill="#0B192C"/>
-                                <path d="M266 103 H248 V127 H266 Z" fill="#FF6500"/>
-                                <circle cx="256" cy="115" r="3.5" fill="#0B192C"/>
-
-                                <!-- علامة الماجيك بلاست في المنتصف -->
-                                <text x="160" y="82" fill="#94A3B8" font-size="10" font-family="Cairo" font-weight="bold" text-anchor="middle">EL-MAGIC PLAST</text>
-                            </svg>
-
-                            <div class="mt-4 flex flex-wrap justify-center gap-2 text-xs">
-                                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">مخارج 16/20/23 مم</span>
-                                <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">أذن تثبيت نحاس/مقواة</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-5 flex items-center justify-between text-sm">
-                            <span class="text-slate-300 font-semibold">متوفر للتوريد الفوري للمشاريع والتجار</span>
-                            <a href="#calculator" class="text-brand-orange hover:text-amber-400 font-bold flex items-center gap-1">
-                                <span>احسب طلبيتك</span>
-                                <i class="ph-bold ph-arrow-left"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <!-- Vertical Double Box -->
+        <div class="product-card">
+          <div class="product-visual">
+            <span class="price-badge">400 ج.م / كرتونة</span>
+            <svg width="110" height="110" viewBox="0 0 120 120">
+              <rect x="25" y="8" width="70" height="104" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="4"/>
+              <rect x="35" y="16" width="50" height="40" rx="4" fill="#334155"/>
+              <rect x="35" y="64" width="50" height="40" rx="4" fill="#334155"/>
+              <line x1="25" y1="60" x2="95" y2="60" stroke="#f97316" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <h3>علبة كهرباء 7×10 مجوز رأسي</h3>
+            <ul class="product-specs">
+              <li><span>التعبئة:</span> <strong>60 قطعة / كرتونة</strong></li>
+              <li><span>سعر الكرتونة:</span> <strong>400 ج.م</strong></li>
+              <li><span>متوسط سعر القطعة:</span> <strong>6.67 ج.م</strong></li>
+              <li><span>التصميم:</span> <strong>فتحتان رأسيتان متطابقتان</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button class="btn-calc" onclick="addCarton('vdouble')">+ أضف كرتونة للفاتورة</button>
             </div>
+          </div>
         </div>
+
+        <!-- Horizontal Double Box -->
+        <div class="product-card">
+          <div class="product-visual">
+            <span class="price-badge">450 ج.م / كرتونة</span>
+            <svg width="110" height="110" viewBox="0 0 120 120">
+              <rect x="8" y="25" width="104" height="70" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="4"/>
+              <rect x="16" y="35" width="40" height="50" rx="4" fill="#334155"/>
+              <rect x="64" y="35" width="40" height="50" rx="4" fill="#334155"/>
+              <line x1="60" y1="25" x2="60" y2="95" stroke="#f97316" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <h3>علبة كهرباء 7×10 مجوز أفقي</h3>
+            <ul class="product-specs">
+              <li><span>التعبئة:</span> <strong>60 قطعة / كرتونة</strong></li>
+              <li><span>سعر الكرتونة:</span> <strong>450 ج.م</strong></li>
+              <li><span>متوسط سعر القطعة:</span> <strong>7.50 ج.م</strong></li>
+              <li><span>التصميم:</span> <strong>فتحتان أفقيتان متجاورتان</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button class="btn-calc" onclick="addCarton('hdouble')">+ أضف كرتونة للفاتورة</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- قسم المنتجات (Product Catalog) -->
-    <section id="products" class="py-20 bg-slate-50 light-grid">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- عنوان القسم -->
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-brand-orange font-extrabold text-sm tracking-wide uppercase">كتالوج المنتجات</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-brand-navy mt-2">تشكيلة علب الكهرباء البلاستيكية 7×10</h2>
-                <p class="text-slate-600 mt-3 text-base sm:text-lg">
-                    نوفر جميع المقاسات والتجميعات القياسية لتلبية احتياجات شركات المقاولات، المهندسين، وتجار الأدوات الكهربائية بأعلى جودة وأفضل سعر مصنع.
-                </p>
+    <!-- Calculator -->
+    <section id="calculator" style="margin-top: 4rem;">
+      <div class="section-title">
+        <h2>حاسبة طلبات الجملة وإجمالي الفاتورة</h2>
+        <p>حدد عدد الكراتين المطلوبة من كل صنف ليظهر لك إجمالي القطع وقيمة الفاتورة فوراً</p>
+      </div>
 
-                <!-- أزرار فلترة المنتجات -->
-                <div class="flex flex-wrap justify-center gap-2.5 mt-8" id="filter-buttons">
-                    <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-navy text-white shadow-md transition">
-                        الكل (3 موديلات)
-                    </button>
-                    <button data-filter="single" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-brand-orange transition">
-                        علبة مفرد (Single)
-                    </button>
-                    <button data-filter="vertical" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-brand-orange transition">
-                        مجوز رأسي (Vertical)
-                    </button>
-                    <button data-filter="horizontal" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-brand-orange transition">
-                        مجوز أفقي (Horizontal)
-                    </button>
-                </div>
+      <div class="calculator-box">
+        <div class="calc-grid">
+          <!-- Single -->
+          <div class="calc-item">
+            <h4>علبة 7×10 مفرد</h4>
+            <span class="calc-meta">الكرتونة 225 قطعة | <span class="calc-price-tag">650 ج.م</span></span>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('single', -1)">-</button>
+              <input type="number" id="qty-single" class="qty-input" value="0" min="0" oninput="updateInvoice()">
+              <button class="qty-btn" onclick="changeQty('single', 1)">+</button>
             </div>
+            <div class="item-subtotal">
+              <span id="pieces-single">0 قطعة</span>
+              <span id="cost-single">0 ج.م</span>
+            </div>
+          </div>
 
-            <!-- شبكة كروت المنتجات -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="products-grid">
-                <!-- سيتم تعبئة الكروت ديناميكياً عبر JavaScript لضمان سهولة العرض والتفاعل -->
+          <!-- Vertical Double -->
+          <div class="calc-item">
+            <h4>علبة 7×10 مجوز رأسي</h4>
+            <span class="calc-meta">الكرتونة 60 قطعة | <span class="calc-price-tag">400 ج.م</span></span>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('vdouble', -1)">-</button>
+              <input type="number" id="qty-vdouble" class="qty-input" value="0" min="0" oninput="updateInvoice()">
+              <button class="qty-btn" onclick="changeQty('vdouble', 1)">+</button>
             </div>
+            <div class="item-subtotal">
+              <span id="pieces-vdouble">0 قطعة</span>
+              <span id="cost-vdouble">0 ج.م</span>
+            </div>
+          </div>
+
+          <!-- Horizontal Double -->
+          <div class="calc-item">
+            <h4>علبة 7×10 مجوز أفقي</h4>
+            <span class="calc-meta">الكرتونة 60 قطعة | <span class="calc-price-tag">450 ج.م</span></span>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('hdouble', -1)">-</button>
+              <input type="number" id="qty-hdouble" class="qty-input" value="0" min="0" oninput="updateInvoice()">
+              <button class="qty-btn" onclick="changeQty('hdouble', 1)">+</button>
+            </div>
+            <div class="item-subtotal">
+              <span id="pieces-hdouble">0 قطعة</span>
+              <span id="cost-hdouble">0 ج.م</span>
+            </div>
+          </div>
         </div>
+
+        <div class="invoice-summary">
+          <div class="summary-stats">
+            <div class="stat-box">
+              <span>إجمالي الكراتين</span>
+              <strong id="total-cartons">0 كرتونة</strong>
+            </div>
+            <div class="stat-box">
+              <span>إجمالي عدد القطع</span>
+              <strong id="total-pieces">0 قطعة</strong>
+            </div>
+            <div class="stat-box total-money">
+              <span>إجمالي الفاتورة التقديري</span>
+              <strong id="total-amount">0 ج.م</strong>
+            </div>
+          </div>
+
+          <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">
+            إرسال الفاتورة عبر واتساب
+          </button>
+        </div>
+
+        <div class="phone-selector">
+          <span>اختر رقم المبيعات للإرسال:</span>
+          <label><input type="radio" name="salesPhone" value="201026657897" checked> 01026657897</label>
+          <label><input type="radio" name="salesPhone" value="201126908281"> 01126908281</label>
+        </div>
+      </div>
     </section>
 
-    <!-- قسم المميزات الفنية والجودة (Why Choose Us) -->
-    <section id="features" class="py-20 bg-brand-navy text-white relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-brand-orange font-extrabold text-sm">لماذا يختار المقاولون الماجيك بلاست؟</span>
-                <h2 class="text-3xl sm:text-4xl font-black mt-2">مواصفات هندسية صُممت لتدوم</h2>
-                <p class="text-slate-300 mt-3 text-base">
-                    نطبق معايير رقابة صارمة في كل مرحلة من مراحل الحقن البلاستيكي لضمان منتج خالٍ من العيوب وسهل التركيب في الموقع.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- ميزة 1 -->
-                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 hover:border-brand-orange/60 transition group">
-                    <div class="w-14 h-14 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-5 group-hover:bg-brand-orange group-hover:text-white transition">
-                        <i class="ph-fill ph-shield-star text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold mb-2.5">بولي بروبلين عالي الكثافة</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        مصنعة من خامات (PP) نقية ومعالجة تمنح العلبة مرونة عالية تمنع الكسر أو التشقق أثناء التكسير والتركيب.
-                    </p>
-                </div>
-
-                <!-- ميزة 2 -->
-                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 hover:border-brand-orange/60 transition group">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-5 group-hover:bg-amber-500 group-hover:text-white transition">
-                        <i class="ph-fill ph-fire text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold mb-2.5">مقاومة الحرارة واللهب</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        مضاف إليها مواد مثبطة للاشتعال (Flame Retardant) لتوفير أقصى درجات الأمان الكهربائي وحماية التوصيلات.
-                    </p>
-                </div>
-
-                <!-- ميزة 3 -->
-                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 hover:border-brand-orange/60 transition group">
-                    <div class="w-14 h-14 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5 group-hover:bg-sky-500 group-hover:text-white transition">
-                        <i class="ph-fill ph-pipe text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold mb-2.5">مخارج مواسير دقيقة</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        فتحات دخول خراطيم الكهرباء سهلة التفريغ ومصممة بمقاسات قياسية محكمة (16 مم، 20 مم، 23 مم) من جميع الجوانب.
-                    </p>
-                </div>
-
-                <!-- ميزة 4 -->
-                <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 hover:border-brand-orange/60 transition group">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5 group-hover:bg-emerald-500 group-hover:text-white transition">
-                        <i class="ph-fill ph-wall text-3xl"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold mb-2.5">ثبات فائق في المحارة</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">
-                        تضليعات وبروزات تثبيت خارجية هندسية تتداخل بقوة مع المونة الأسمنتية وتمنع تحرك العلبة أو دورانها للأبد.
-                    </p>
-                </div>
-            </div>
+    <!-- Features -->
+    <section style="margin-top: 4rem;">
+      <div class="section-title">
+        <h2>لماذا يفضل التجار والمقاولون علب الماجيك بلاست؟</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>خامات مقاومة للكسر والصدمات</h3>
+          <p>تصنيع بتركيبات بوليمرية مدعمة تتحمل أعمال المحارة والتركيب دون تشقق أو انبعاج.</p>
         </div>
+        <div class="feature-card">
+          <h3>مقاسات دقيقة 100%</h3>
+          <p>تطابق تام مع جميع أنواع الشاسيهات واللقم القياسية في السوق المصري.</p>
+        </div>
+        <div class="feature-card">
+          <h3>أماكن مسامير وفتحات مواسير محكمة</h3>
+          <p>فتحات جاهزة للتفريغ السريع لمواسير الكهرباء مع تثبيت قوي للشاسيه.</p>
+        </div>
+        <div class="feature-card">
+          <h3>تعبئة كراتين منظمة للتجار</h3>
+          <p>سهولة في الجرد والتحميل والتخزين بفضل التوحيد القياسي لعدد القطع داخل كل كرتونة.</p>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- أداة تفاعلية: حاسبة طلبات الجملة والتجار (Order & Quote Builder) -->
-    <section id="calculator" class="py-20 bg-slate-100">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
-                <!-- رأس الحاسبة -->
-                <div class="bg-gradient-to-l from-brand-navy to-brand-blue p-6 sm:p-8 text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div>
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold mb-2">
-                            <i class="ph-bold ph-lightning"></i>
-                            <span>أداة التجار والمقاولين</span>
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-black">حاسبة طلبات الجملة وعروض الأسعار</h2>
-                        <p class="text-slate-300 text-sm mt-1">حدد الكميات المطلوبة بالقطعة أو بالكرتونة وسيتم تجهيز طلبك وإرساله مباشرة لقسم المبيعات.</p>
-                    </div>
-                    <!-- مفتاح التبديل بين الكرتونة والقطعة -->
-                    <div class="bg-brand-dark/70 p-1.5 rounded-xl border border-slate-700 flex items-center gap-1 self-stretch sm:self-auto">
-                        <button type="button" id="unit-bag-btn" class="unit-toggle-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold bg-brand-orange text-white transition">
-                            بالكرتونة (تعبئة المصنع)
-                        </button>
-                        <button type="button" id="unit-piece-btn" class="unit-toggle-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-bold text-slate-300 hover:text-white transition">
-                            بالقطعة
-                        </button>
-                    </div>
-                </div>
-
-                <!-- محتوى الحاسبة -->
-                <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    <!-- مدخلات الكميات -->
-                    <div class="lg:col-span-7 space-y-5">
-                        <!-- الصنف 1: مفرد -->
-                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <h4 class="font-extrabold text-brand-navy text-lg">علبة كهرباء 7×10 مفرد (Single)</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">تعبئة الكرتونة المقواة: <strong class="text-brand-navy">225 قطعة</strong></p>
-                            </div>
-                            <div class="flex items-center gap-3 self-end sm:self-center">
-                                <button type="button" onclick="adjustQty('single', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-black text-lg text-brand-navy flex items-center justify-center transition">-</button>
-                                <input type="number" id="qty-single" min="0" value="2" oninput="updateOrderSummary()" class="w-20 h-10 text-center font-extrabold text-brand-navy bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
-                                <button type="button" onclick="adjustQty('single', 1)" class="w-10 h-10 rounded-xl bg-brand-navy hover:bg-brand-blue text-white font-black text-lg flex items-center justify-center transition">+</button>
-                            </div>
-                        </div>
-
-                        <!-- الصنف 2: مجوز رأسي -->
-                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <h4 class="font-extrabold text-brand-navy text-lg">علبة كهرباء 7×10 مجوز رأسي (Vertical)</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">تعبئة الكرتونة المقواة: <strong class="text-brand-navy">60 قطعة</strong></p>
-                            </div>
-                            <div class="flex items-center gap-3 self-end sm:self-center">
-                                <button type="button" onclick="adjustQty('vertical', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-black text-lg text-brand-navy flex items-center justify-center transition">-</button>
-                                <input type="number" id="qty-vertical" min="0" value="1" oninput="updateOrderSummary()" class="w-20 h-10 text-center font-extrabold text-brand-navy bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
-                                <button type="button" onclick="adjustQty('vertical', 1)" class="w-10 h-10 rounded-xl bg-brand-navy hover:bg-brand-blue text-white font-black text-lg flex items-center justify-center transition">+</button>
-                            </div>
-                        </div>
-
-                        <!-- الصنف 3: مجوز أفقي -->
-                        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div>
-                                <h4 class="font-extrabold text-brand-navy text-lg">علبة كهرباء 7×10 مجوز أفقي (Horizontal)</h4>
-                                <p class="text-xs text-slate-500 mt-0.5">تعبئة الكرتونة المقواة: <strong class="text-brand-navy">60 قطعة</strong></p>
-                            </div>
-                            <div class="flex items-center gap-3 self-end sm:self-center">
-                                <button type="button" onclick="adjustQty('horizontal', -1)" class="w-10 h-10 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 font-black text-lg text-brand-navy flex items-center justify-center transition">-</button>
-                                <input type="number" id="qty-horizontal" min="0" value="1" oninput="updateOrderSummary()" class="w-20 h-10 text-center font-extrabold text-brand-navy bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-brand-orange">
-                                <button type="button" onclick="adjustQty('horizontal', 1)" class="w-10 h-10 rounded-xl bg-brand-navy hover:bg-brand-blue text-white font-black text-lg flex items-center justify-center transition">+</button>
-                            </div>
-                        </div>
-
-                        <!-- بيانات العميل الاختيارية لتسريع الطلب -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                            <div>
-                                <label for="client-name" class="block text-xs font-bold text-slate-600 mb-1">اسم التاجر / الشركة (اختياري)</label>
-                                <input type="text" id="client-name" placeholder="مثال: شركة النور للتوريدات" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-orange">
-                            </div>
-                            <div>
-                                <label for="client-city" class="block text-xs font-bold text-slate-600 mb-1">المحافظة / موقع التسليم (اختياري)</label>
-                                <input type="text" id="client-city" placeholder="مثال: القاهرة - العاشر من رمضان" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-orange">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- ملخص الطلب والإرسال -->
-                    <div class="lg:col-span-5 bg-brand-navy text-white rounded-2xl p-6 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-extrabold border-b border-slate-700 pb-3 flex items-center justify-between">
-                                <span>ملخص طلبية الجملة</span>
-                                <i class="ph-fill ph-clipboard-text text-brand-orange text-2xl"></i>
-                            </h3>
-
-                            <div class="space-y-3 mt-4 text-sm" id="order-breakdown">
-                                <!-- يتم التحديث تلقائياً -->
-                            </div>
-
-                            <div class="mt-6 pt-4 border-t border-slate-700 space-y-2">
-                                <div class="flex justify-between items-center text-slate-300 text-sm">
-                                    <span>إجمالي الكراتين التقريبي:</span>
-                                    <span id="total-bags" class="font-bold text-white">4 كرتونة</span>
-                                </div>
-                                <div class="flex justify-between items-center">
-                                    <span class="text-base font-bold text-amber-400">إجمالي عدد العلب (قطعة):</span>
-                                    <span id="total-pieces" class="text-2xl sm:text-3xl font-black text-brand-orange">570 قطعة</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 space-y-3">
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                * الأسعار تخضع لخصومات الكميات والتوريد المباشر من المصنع. اضغط لإرسال الطلب والحصول على عرض السعر فوراً.
-                            </p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                <button type="button" onclick="sendWhatsAppOrder('201026657897')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
-                                    <i class="ph-fill ph-whatsapp-logo text-xl"></i>
-                                    <span>واتساب مبيعات 1</span>
-                                </button>
-                                <button type="button" onclick="sendWhatsAppOrder('201126908281')" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg transition">
-                                    <i class="ph-fill ph-whatsapp-logo text-xl"></i>
-                                    <span>واتساب مبيعات 2</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم تواصل معنا وطلب العينات (Contact & Sample Request) -->
-    <section id="contact" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <!-- بيانات التواصل المباشر -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <span class="text-brand-orange font-extrabold text-sm">تواصل مع المصنع مباشرة</span>
-                        <h2 class="text-3xl font-black text-brand-navy mt-1">خدمة العملاء والمبيعات</h2>
-                        <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
-                            فريق المبيعات لدينا جاهز للرد على استفسارات التجار، الموزعين، وشركات المقاولات، وتنسيق مواعيد الشحن لجميع محافظات الجمهورية.
-                        </p>
-                    </div>
-
-                    <!-- بطاقات أرقام الهواتف -->
-                    <div class="space-y-4">
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-xl bg-brand-navy text-brand-orange flex items-center justify-center">
-                                    <i class="ph-fill ph-phone-call text-2xl"></i>
-                                </div>
-                                <div>
-                                    <div class="text-xs text-slate-500 font-bold">خط المبيعات الأول (مكالمات / واتساب)</div>
-                                    <div class="text-lg font-black text-brand-navy dir-ltr text-right">01026657897</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <a href="tel:01026657897" aria-label="اتصال" class="p-3 rounded-xl bg-brand-navy hover:bg-brand-blue text-white transition">
-                                    <i class="ph-bold ph-phone text-lg"></i>
-                                </a>
-                                <a href="https://wa.me/201026657897" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition">
-                                    <i class="ph-fill ph-whatsapp-logo text-lg"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
-                            <div class="flex items-center gap-3.5">
-                                <div class="w-12 h-12 rounded-xl bg-brand-navy text-brand-orange flex items-center justify-center">
-                                    <i class="ph-fill ph-headset text-2xl"></i>
-                                </div>
-                                <div>
-                                    <div class="text-xs text-slate-500 font-bold">خط المبيعات الثاني (مكالمات / واتساب)</div>
-                                    <div class="text-lg font-black text-brand-navy dir-ltr text-right">01126908281</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <a href="tel:01126908281" aria-label="اتصال" class="p-3 rounded-xl bg-brand-navy hover:bg-brand-blue text-white transition">
-                                    <i class="ph-bold ph-phone text-lg"></i>
-                                </a>
-                                <a href="https://wa.me/201126908281" target="_blank" rel="noopener noreferrer" aria-label="واتساب" class="p-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition">
-                                    <i class="ph-fill ph-whatsapp-logo text-lg"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- مواعيد العمل -->
-                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
-                        <i class="ph-fill ph-clock text-brand-orange text-2xl mt-0.5"></i>
-                        <div class="text-sm text-slate-700">
-                            <strong class="block text-brand-navy">مواعيد العمل والتوريد:</strong>
-                            السبت إلى الخميس: من 9:00 صباحاً حتى 6:00 مساءً.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- نموذج طلب عينة أو استفسار -->
-                <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-                    <h3 class="text-2xl font-black text-brand-navy mb-2">طلب عينة مجانية أو استفسار للتجار</h3>
-                    <p class="text-slate-600 text-sm mb-6">اترك بياناتك وسيتواصل معك مسؤول المبيعات لتنسيق إرسال عينات الفحص أو قائمة أسعار الجملة.</p>
-
-                    <form id="sample-form" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">الاسم بالكامل *</label>
-                                <input type="text" id="form-name" required placeholder="أدخل اسمك أو اسم المعرض" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-orange">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم الهاتف / واتساب *</label>
-                                <input type="tel" id="form-phone" required placeholder="01xxxxxxxxx" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-orange">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">الصفة / النشاط</label>
-                                <select id="form-role" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-orange">
-                                    <option value="تاجر / موزع أدوات كهربائية">تاجر / موزع أدوات كهربائية</option>
-                                    <option value="شركة مقاولات / مهندس موقع">شركة مقاولات / مهندس موقع</option>
-                                    <option value="فني كهرباء">فني كهرباء</option>
-                                    <option value="أخرى">أخرى</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1.5">نوع الطلب</label>
-                                <select id="form-type" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-orange">
-                                    <option value="طلب عينة لفحص الخامة">طلب عينة لفحص الخامة</option>
-                                    <option value="الحصول على قائمة أسعار الجملة">الحصول على قائمة أسعار الجملة</option>
-                                    <option value="طلب تعاقد توريد لمشروع">طلب تعاقد توريد لمشروع</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1.5">تفاصيل إضافية (المحافظة / الكميات المتوقعة)</label>
-                            <textarea id="form-notes" rows="3" placeholder="اكتب رسالتك هنا..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-brand-orange"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full bg-brand-navy hover:bg-brand-blue text-white font-extrabold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
-                            <i class="ph-bold ph-paper-plane-tilt text-lg text-brand-orange"></i>
-                            <span>إرسال الطلب الآن</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- الفوتر (Footer) -->
-    <footer class="bg-brand-dark text-slate-400 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
-                <div>
-                    <h4 class="text-xl font-black text-white">الماجيك <span class="text-brand-orange">بلاست</span></h4>
-                    <p class="text-sm mt-3 leading-relaxed">
-                        شركة رائدة في تصنيع البلاستيك ومستلزمات التأسيس الكهربائي. نلتزم بتقديم أعلى معايير الجودة والمتانة لعلب الكهرباء 7×10 للسوق المصري والتصدير.
-                    </p>
-                </div>
-                <div>
-                    <h5 class="text-white font-bold mb-3">روابط سريعة</h5>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#home" class="hover:text-brand-orange transition">الرئيسية</a></li>
-                        <li><a href="#products" class="hover:text-brand-orange transition">كتالوج علب الكهرباء 7×10</a></li>
-                        <li><a href="#features" class="hover:text-brand-orange transition">المواصفات الفنية</a></li>
-                        <li><a href="#calculator" class="hover:text-brand-orange transition">حاسبة طلبات الجملة</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="text-white font-bold mb-3">تواصل مباشر</h5>
-                    <ul class="space-y-2 text-sm">
-                        <li class="flex items-center gap-2">
-                            <i class="ph-fill ph-phone text-brand-orange"></i>
-                            <a href="tel:01026657897" class="hover:text-white dir-ltr">01026657897</a>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <i class="ph-fill ph-phone text-brand-orange"></i>
-                            <a href="tel:01126908281" class="hover:text-white dir-ltr">01126908281</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="pt-6 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
-                <p>© <span id="year"></span> شركة الماجيك بلاست لتصنيع البلاستيك ومستلزمات الكهرباء. جميع الحقوق محفوظة.</p>
-                <p>صُمم خصيصاً لخدمة قطاع المقاولات والتجارة</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- زر واتساب عائم لسهولة التواصل السريع -->
-    <a href="https://wa.me/201026657897?text=السلام%20عليكم%20شركة%20الماجيك%20بلاست" target="_blank" rel="noopener noreferrer" aria-label="تواصل واتساب" class="fixed bottom-5 left-5 z-40 w-14 h-14 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl flex items-center justify-center transition transform hover:scale-110">
-        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
-    </a>
-
-    <!-- نافذة عرض التفاصيل الفنية للمنتج (Product Specs Modal) -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-fade-in">
-            <div class="bg-brand-navy text-white p-5 flex justify-between items-center">
-                <h3 id="modal-title" class="text-lg sm:text-xl font-black">تفاصيل المنتج</h3>
-                <button onclick="closeProductModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-brand-orange text-white transition">
-                    <i class="ph-bold ph-x text-xl"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4">
-                <div id="modal-svg-container" class="bg-slate-100 rounded-2xl p-4 flex justify-center border border-slate-200"></div>
-                <p id="modal-desc" class="text-slate-600 text-sm leading-relaxed"></p>
-                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5 text-sm" id="modal-specs">
-                    <!-- المواصفات الفنية التفصيلية -->
-                </div>
-                <div class="pt-2 flex gap-3">
-                    <button onclick="addProductToCalculator()" class="flex-1 bg-brand-orange hover:bg-orange-600 text-white font-extrabold py-3 rounded-xl transition flex items-center justify-center gap-2">
-                        <i class="ph-bold ph-plus-circle text-lg"></i>
-                        <span>إضافة لحاسبة الطلبات</span>
-                    </button>
-                    <button onclick="closeProductModal()" class="px-5 py-3 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-100 transition">
-                        إغلاق
-                    </button>
-                </div>
-            </div>
-        </div>
+  <footer>
+    <h3>شركة الماجيك بلاست لتصنيع البلاستيك</h3>
+    <p>توريد مباشر من المصنع للتجار والموزعين وشركات المقاولات في جميع المحافظات</p>
+    <div class="footer-phones">
+      <a href="tel:01026657897">01026657897</a>
+      <a href="tel:01126908281">01126908281</a>
     </div>
+    <p style="font-size: 0.82rem; color: #64748b; margin-top: 1rem;">© 2026 شركة الماجيك بلاست - جميع الحقوق محفوظة</p>
+  </footer>
 
-    <!-- رسالة تنبيه مخصصة بديلة لـ alert() -->
-    <div id="toast-notification" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-brand-navy text-white px-6 py-3.5 rounded-2xl shadow-2xl border border-brand-orange flex items-center gap-3 text-sm font-bold">
-        <i class="ph-fill ph-check-circle text-emerald-400 text-xl"></i>
-        <span id="toast-message">تم تنفيذ العملية بنجاح</span>
-    </div>
+  <script>
+    const PRODUCTS = {
+      single: { name: 'علبة 7×10 مفرد', pack: 225, price: 650 },
+      vdouble: { name: 'علبة 7×10 مجوز رأسي', pack: 60, price: 400 },
+      hdouble: { name: 'علبة 7×10 مجوز أفقي', pack: 60, price: 450 }
+    };
 
-    <script>
-        // تحديث السنة في الفوتر تلقائياً
-        document.getElementById('year').textContent = new Date().getFullYear();
+    function addCarton(type) {
+      changeQty(type, 1);
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
 
-        // بيانات المنتجات الأساسية لشركة الماجيك بلاست
-        const productsData = [
-            {
-                id: 'single',
-                category: 'single',
-                name: 'علبة كهرباء 7×10 مفرد (Single)',
-                badge: 'الأكثر طلباً',
-                dimensions: '70 × 100 مم (عمق 48 مم)',
-                thickness: '2.2 مم مقوى ضد الكسر',
-                packagingType: 'كرتون مقوى عالي المتانة',
-                bagCount: 225,
-                pipes: 'مخارج 16 مم / 20 مم / 23 مم',
-                usage: 'تأسيس البرايز والمفاتيح المفردة في الوحدات السكنية والتجارية.',
-                description: 'علبة كهرباء مفردة 7×10 مصممة بأبعاد قياسية دقيقة تتوافق مع جميع أنواع الشاسيهات (اللقم) في السوق المصري، مزودة بأذن تثبيت قوية وبروزات خارجية للثبات التام في المونة، ومعبأة في كراتين مقواة لحمايتها أثناء النقل والتخزين.',
-                svg: `<svg class="w-44 h-32" viewBox="0 0 220 150" fill="none">
-                        <rect x="35" y="25" width="150" height="100" rx="10" fill="#0B192C" stroke="#FF6500" stroke-width="3"/>
-                        <rect x="47" y="37" width="126" height="76" rx="6" fill="#1E3E62"/>
-                        <circle cx="85" cy="75" r="14" fill="#0B192C" stroke="#94A3B8" stroke-width="1.5"/>
-                        <circle cx="135" cy="75" r="14" fill="#0B192C" stroke="#94A3B8" stroke-width="1.5"/>
-                        <rect x="47" y="66" width="14" height="18" fill="#FF6500"/>
-                        <rect x="159" y="66" width="14" height="18" fill="#FF6500"/>
-                      </svg>`
-            },
-            {
-                id: 'vertical',
-                category: 'vertical',
-                name: 'علبة كهرباء 7×10 مجوز رأسي (Vertical)',
-                badge: 'تصميم هندسي',
-                dimensions: '145 × 100 مم (عمق 50 مم)',
-                thickness: '2.5 مم شديد التحمل',
-                packagingType: 'كرتون مقوى عالي المتانة',
-                bagCount: 60,
-                pipes: 'مخارج متعددة 16 / 20 / 23 مم',
-                usage: 'مثالية لتجميع مفاتيح الإنارة المتعددة ولوحات التحكم الرأسية بجانب الأبواب.',
-                description: 'علبة مجوز رأسي بقطعة واحدة محقونة بدقة عالية تضمن استقامة الشاسيهين فوق بعضهما دون أي ميل، مع جسر وسطى مقوى يمنع انبعاج العلبة أثناء المحارة، ومعبأة في كراتين مقواة سعة 60 قطعة.',
-                svg: `<svg class="w-44 h-36" viewBox="0 0 220 180" fill="none">
-                        <rect x="45" y="15" width="130" height="150" rx="10" fill="#0B192C" stroke="#FF6500" stroke-width="3"/>
-                        <rect x="57" y="25" width="106" height="58" rx="5" fill="#1E3E62"/>
-                        <rect x="57" y="97" width="106" height="58" rx="5" fill="#1E3E62"/>
-                        <rect x="57" y="46" width="12" height="16" fill="#FF6500"/>
-                        <rect x="151" y="46" width="12" height="16" fill="#FF6500"/>
-                        <rect x="57" y="118" width="12" height="16" fill="#FF6500"/>
-                        <rect x="151" y="118" width="12" height="16" fill="#FF6500"/>
-                      </svg>`
-            },
-            {
-                id: 'horizontal',
-                category: 'horizontal',
-                name: 'علبة كهرباء 7×10 مجوز أفقي (Horizontal)',
-                badge: 'للمشاريع والفنادق',
-                dimensions: '70 × 205 مم (عمق 50 مم)',
-                thickness: '2.5 مم شديد التحمل',
-                packagingType: 'كرتون مقوى عالي المتانة',
-                bagCount: 60,
-                pipes: 'مخارج علوية وسفلية وجانبية',
-                usage: 'تستخدم خلف شاشات التلفزيون، المكاتب، وبجانب السرير لتجميع البرايز والداتا.',
-                description: 'علبة مجوز أفقي متكاملة توفر مساحة داخلية مريحة لتمرير الأسلاك بين الشاسيهين بسهولة، مع حواف مسطحة تضمن تساوي الوش النهائي على الحائط، ومعبأة في كراتين مقواة سعة 60 قطعة.',
-                svg: `<svg class="w-48 h-32" viewBox="0 0 260 150" fill="none">
-                        <rect x="15" y="30" width="230" height="90" rx="10" fill="#0B192C" stroke="#FF6500" stroke-width="3"/>
-                        <rect x="27" y="42" width="96" height="66" rx="5" fill="#1E3E62"/>
-                        <rect x="137" y="42" width="96" height="66" rx="5" fill="#1E3E62"/>
-                        <rect x="27" y="67" width="11" height="16" fill="#FF6500"/>
-                        <rect x="112" y="67" width="11" height="16" fill="#FF6500"/>
-                        <rect x="137" y="67" width="11" height="16" fill="#FF6500"/>
-                        <rect x="222" y="67" width="11" height="16" fill="#FF6500"/>
-                      </svg>`
-            }
-        ];
+    function changeQty(type, delta) {
+      const input = document.getElementById('qty-' + type);
+      let val = parseInt(input.value) || 0;
+      val = Math.max(0, val + delta);
+      input.value = val;
+      updateInvoice();
+    }
 
-        let currentModalProductId = null;
+    function updateInvoice() {
+      let totalCartons = 0;
+      let totalPieces = 0;
+      let totalAmount = 0;
 
-        // دالة عرض كروت المنتجات حسب الفلتر
-        function renderProducts(filter = 'all') {
-            const grid = document.getElementById('products-grid');
-            grid.innerHTML = '';
+      for (const key in PRODUCTS) {
+        const qty = Math.max(0, parseInt(document.getElementById('qty-' + key).value) || 0);
+        const pieces = qty * PRODUCTS[key].pack;
+        const cost = qty * PRODUCTS[key].price;
 
-            const filtered = filter === 'all'
-                ? productsData
-                : productsData.filter(p => p.category === filter);
+        document.getElementById('pieces-' + key).textContent = pieces.toLocaleString('ar-EG') + ' قطعة';
+        document.getElementById('cost-' + key).textContent = cost.toLocaleString('ar-EG') + ' ج.م';
 
-            filtered.forEach(product => {
-                const card = document.createElement('div');
-                card.className = 'bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col justify-between group';
-                card.innerHTML = `
-                    <div>
-                        <div class="bg-slate-900 p-6 relative flex items-center justify-center min-h-[190px] industrial-grid">
-                            <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold shadow">
-                                ${product.badge}
-                            </span>
-                            <div class="transform group-hover:scale-105 transition-transform duration-300">
-                                ${product.svg}
-                            </div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-black text-brand-navy">${product.name}</h3>
-                            <p class="text-slate-600 text-sm mt-2 leading-relaxed">${product.usage}</p>
+        totalCartons += qty;
+        totalPieces += pieces;
+        totalAmount += cost;
+      }
 
-                            <div class="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs sm:text-sm">
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500 font-semibold">الأبعاد:</span>
-                                    <span class="font-bold text-brand-navy">${product.dimensions}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500 font-semibold">السُمك:</span>
-                                    <span class="font-bold text-brand-navy">${product.thickness}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500 font-semibold">نوع التعبئة:</span>
-                                    <span class="font-bold text-brand-navy">${product.packagingType}</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500 font-semibold">سعة الكرتونة:</span>
-                                    <span class="font-extrabold text-brand-orange">${product.bagCount} قطعة</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6 pt-2 flex gap-2.5">
-                        <button onclick="openProductModal('${product.id}')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-brand-navy font-bold py-3 rounded-xl text-sm transition flex items-center justify-center gap-1.5">
-                            <i class="ph-bold ph-info text-base text-brand-orange"></i>
-                            <span>المواصفات الفنية</span>
-                        </button>
-                        <button onclick="quickAddFromCard('${product.id}')" class="px-4 py-3 rounded-xl bg-brand-navy hover:bg-brand-orange text-white font-bold text-sm transition" title="إضافة للطلبية">
-                            <i class="ph-bold ph-shopping-cart-simple text-lg"></i>
-                        </button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
+      document.getElementById('total-cartons').textContent = totalCartons.toLocaleString('ar-EG') + ' كرتونة';
+      document.getElementById('total-pieces').textContent = totalPieces.toLocaleString('ar-EG') + ' قطعة';
+      document.getElementById('total-amount').textContent = totalAmount.toLocaleString('ar-EG') + ' ج.م';
+    }
+
+    function sendWhatsAppOrder() {
+      const lines = [];
+      let totalCartons = 0;
+      let totalPieces = 0;
+      let totalAmount = 0;
+
+      for (const key in PRODUCTS) {
+        const qty = Math.max(0, parseInt(document.getElementById('qty-' + key).value) || 0);
+        if (qty > 0) {
+          const pieces = qty * PRODUCTS[key].pack;
+          const cost = qty * PRODUCTS[key].price;
+          totalCartons += qty;
+          totalPieces += pieces;
+          totalAmount += cost;
+          lines.push(`▪️ ${PRODUCTS[key].name}: ${qty} كرتونة (${pieces} قطعة) × ${PRODUCTS[key].price} ج.م = ${cost} ج.م`);
         }
+      }
 
-        // تهيئة أزرار الفلترة
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-brand-navy', 'text-white', 'shadow-md');
-                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-                });
-                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-                btn.classList.add('bg-brand-navy', 'text-white', 'shadow-md');
-                renderProducts(btn.dataset.filter);
-            });
-        });
+      if (totalCartons === 0) {
+        alert('يرجى إدخال عدد الكراتين المطلوبة أولاً (كرتونة واحدة على الأقل).');
+        return;
+      }
 
-        // فتح نافذة التفاصيل الفنية
-        function openProductModal(id) {
-            const product = productsData.find(p => p.id === id);
-            if (!product) return;
+      const selectedPhone = document.querySelector('input[name="salesPhone"]:checked').value;
+      const message =
+        `السلام عليكم شركة الماجيك بلاست،\n` +
+        `أرغب في طلب وتوريد الكميات التالية من علب الكهرباء 7×10:\n\n` +
+        lines.join('\n') +
+        `\n\n━━━━━━━━━━━━━━\n` +
+        `📦 إجمالي الكراتين: ${totalCartons} كرتونة\n` +
+        `🔢 إجمالي عدد القطع: ${totalPieces} قطعة\n` +
+        `💰 *إجمالي الفاتورة: ${totalAmount.toLocaleString('en-US')} جنيه مصري*\n` +
+        `━━━━━━━━━━━━━━\n` +
+        `يرجى تأكيد الطلب وموعد التسليم.`;
 
-            currentModalProductId = id;
-            document.getElementById('modal-title').textContent = product.name;
-            document.getElementById('modal-svg-container').innerHTML = product.svg;
-            document.getElementById('modal-desc').textContent = product.description;
-            document.getElementById('modal-specs').innerHTML = `
-                <div class="flex justify-between border-b border-slate-200 pb-2">
-                    <span class="text-slate-500 font-bold">الأبعاد الهندسية:</span>
-                    <span class="font-extrabold text-brand-navy">${product.dimensions}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-200 pb-2">
-                    <span class="text-slate-500 font-bold">سُمك الجدار:</span>
-                    <span class="font-extrabold text-brand-navy">${product.thickness}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-200 pb-2">
-                    <span class="text-slate-500 font-bold">مقاسات المواسير:</span>
-                    <span class="font-extrabold text-brand-navy">${product.pipes}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-200 pb-2">
-                    <span class="text-slate-500 font-bold">نوع التعبئة:</span>
-                    <span class="font-extrabold text-brand-navy">${product.packagingType}</span>
-                </div>
-                <div class="flex justify-between">
-                    <span class="text-slate-500 font-bold">سعة الكرتونة:</span>
-                    <span class="font-extrabold text-brand-orange">${product.bagCount} قطعة</span>
-                </div>
-            `;
-
-            const modal = document.getElementById('product-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeProductModal() {
-            const modal = document.getElementById('product-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function addProductToCalculator() {
-            if (currentModalProductId) {
-                adjustQty(currentModalProductId, 1);
-                closeProductModal();
-                showToast('تمت إضافة الصنف إلى حاسبة طلبات الجملة');
-                document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
-            }
-        }
-
-        function quickAddFromCard(id) {
-            adjustQty(id, 1);
-            showToast('تمت إضافة كرتونة إلى حاسبة الطلبات بالأسفل');
-        }
-
-        // منطق حاسبة طلبات الجملة (سعة الكراتين القياسية)
-        let orderUnitMode = 'bag'; // 'bag' (كرتونة) أو 'piece' (قطعة)
-        const bagCapacities = {
-            single: 225,
-            vertical: 60,
-            horizontal: 60
-        };
-
-        document.getElementById('unit-bag-btn').addEventListener('click', () => {
-            if (orderUnitMode === 'bag') return;
-            orderUnitMode = 'bag';
-            toggleUnitUI();
-            // تحويل القيم الحالية إلى كراتين تقريبية
-            ['single', 'vertical', 'horizontal'].forEach(type => {
-                const input = document.getElementById(`qty-${type}`);
-                const pieces = parseInt(input.value) || 0;
-                input.value = Math.ceil(pieces / bagCapacities[type]);
-            });
-            updateOrderSummary();
-        });
-
-        document.getElementById('unit-piece-btn').addEventListener('click', () => {
-            if (orderUnitMode === 'piece') return;
-            orderUnitMode = 'piece';
-            toggleUnitUI();
-            // تحويل الكراتين إلى قطع
-            ['single', 'vertical', 'horizontal'].forEach(type => {
-                const input = document.getElementById(`qty-${type}`);
-                const cartons = parseInt(input.value) || 0;
-                input.value = cartons * bagCapacities[type];
-            });
-            updateOrderSummary();
-        });
-
-        document.getElementById('unit-piece-btn').addEventListener('click', () => {
-            if (orderUnitMode === 'piece') return;
-            orderUnitMode = 'piece';
-            toggleUnitUI();
-            // تحويل الشكاير إلى قطع
-            ['single', 'vertical', 'horizontal'].forEach(type => {
-                const input = document.getElementById(`qty-${type}`);
-                const bags = parseInt(input.value) || 0;
-                input.value = bags * bagCapacities[type];
-            });
-            updateOrderSummary();
-        });
-
-        function toggleUnitUI() {
-            const bagBtn = document.getElementById('unit-bag-btn');
-            const pieceBtn = document.getElementById('unit-piece-btn');
-            if (orderUnitMode === 'bag') {
-                bagBtn.classList.add('bg-brand-orange', 'text-white');
-                bagBtn.classList.remove('text-slate-300');
-                pieceBtn.classList.remove('bg-brand-orange', 'text-white');
-                pieceBtn.classList.add('text-slate-300');
-            } else {
-                pieceBtn.classList.add('bg-brand-orange', 'text-white');
-                pieceBtn.classList.remove('text-slate-300');
-                bagBtn.classList.remove('bg-brand-orange', 'text-white');
-                bagBtn.classList.add('text-slate-300');
-            }
-        }
-
-        function adjustQty(type, delta) {
-            const input = document.getElementById(`qty-${type}`);
-            const step = orderUnitMode === 'bag' ? 1 : 50;
-            let currentVal = parseInt(input.value) || 0;
-            let newVal = Math.max(0, currentVal + (delta * step));
-            input.value = newVal;
-            updateOrderSummary();
-        }
-
-        function updateOrderSummary() {
-            const qSingle = Math.max(0, parseInt(document.getElementById('qty-single').value) || 0);
-            const qVertical = Math.max(0, parseInt(document.getElementById('qty-vertical').value) || 0);
-            const qHorizontal = Math.max(0, parseInt(document.getElementById('qty-horizontal').value) || 0);
-
-            const piecesSingle = orderUnitMode === 'bag' ? qSingle * bagCapacities.single : qSingle;
-            const piecesVertical = orderUnitMode === 'bag' ? qVertical * bagCapacities.vertical : qVertical;
-            const piecesHorizontal = orderUnitMode === 'bag' ? qHorizontal * bagCapacities.horizontal : qHorizontal;
-
-            const totalPieces = piecesSingle + piecesVertical + piecesHorizontal;
-            const totalCartons = (piecesSingle / bagCapacities.single) +
-                                 (piecesVertical / bagCapacities.vertical) +
-                                 (piecesHorizontal / bagCapacities.horizontal);
-
-            const breakdown = document.getElementById('order-breakdown');
-            breakdown.innerHTML = `
-                <div class="flex justify-between items-center text-slate-300">
-                    <span>• علبة 7×10 مفرد (${Number.isInteger(piecesSingle / bagCapacities.single) ? (piecesSingle / bagCapacities.single) : (piecesSingle / bagCapacities.single).toFixed(1)} كرتونة):</span>
-                    <span class="font-bold text-white">${piecesSingle.toLocaleString('ar-EG')} قطعة</span>
-                </div>
-                <div class="flex justify-between items-center text-slate-300">
-                    <span>• علبة 7×10 مجوز رأسي (${Number.isInteger(piecesVertical / bagCapacities.vertical) ? (piecesVertical / bagCapacities.vertical) : (piecesVertical / bagCapacities.vertical).toFixed(1)} كرتونة):</span>
-                    <span class="font-bold text-white">${piecesVertical.toLocaleString('ar-EG')} قطعة</span>
-                </div>
-                <div class="flex justify-between items-center text-slate-300">
-                    <span>• علبة 7×10 مجوز أفقي (${Number.isInteger(piecesHorizontal / bagCapacities.horizontal) ? (piecesHorizontal / bagCapacities.horizontal) : (piecesHorizontal / bagCapacities.horizontal).toFixed(1)} كرتونة):</span>
-                    <span class="font-bold text-white">${piecesHorizontal.toLocaleString('ar-EG')} قطعة</span>
-                </div>
-            `;
-
-            document.getElementById('total-pieces').textContent = `${totalPieces.toLocaleString('ar-EG')} قطعة`;
-            document.getElementById('total-bags').textContent = `${Number.isInteger(totalCartons) ? totalCartons : totalCartons.toFixed(1)} كرتونة`;
-        }
-
-        // إرسال الطلب المنسق عبر واتساب
-        function sendWhatsAppOrder(phoneNumber) {
-            const qSingle = Math.max(0, parseInt(document.getElementById('qty-single').value) || 0);
-            const qVertical = Math.max(0, parseInt(document.getElementById('qty-vertical').value) || 0);
-            const qHorizontal = Math.max(0, parseInt(document.getElementById('qty-horizontal').value) || 0);
-
-            const piecesSingle = orderUnitMode === 'bag' ? qSingle * bagCapacities.single : qSingle;
-            const piecesVertical = orderUnitMode === 'bag' ? qVertical * bagCapacities.vertical : qVertical;
-            const piecesHorizontal = orderUnitMode === 'bag' ? qHorizontal * bagCapacities.horizontal : qHorizontal;
-            const totalPieces = piecesSingle + piecesVertical + piecesHorizontal;
-
-            if (totalPieces === 0) {
-                showToast('يرجى تحديد كمية لمنتج واحد على الأقل أولاً');
-                return;
-            }
-
-            const clientName = document.getElementById('client-name').value.trim();
-            const clientCity = document.getElementById('client-city').value.trim();
-
-            const cartonsSingle = piecesSingle / bagCapacities.single;
-            const cartonsVertical = piecesVertical / bagCapacities.vertical;
-            const cartonsHorizontal = piecesHorizontal / bagCapacities.horizontal;
-            const totalCartons = cartonsSingle + cartonsVertical + cartonsHorizontal;
-
-            let message = `السلام عليكم شركة *الماجيك بلاست*،\nأرغب في طلب عرض سعر وتوريد للكميات التالية من علب الكهرباء 7×10 (تعبئة كراتين):\n\n`;
-            if (piecesSingle > 0) message += `▪ *علبة 7×10 مفرد:* ${Number.isInteger(cartonsSingle) ? cartonsSingle : cartonsSingle.toFixed(1)} كرتونة (${piecesSingle} قطعة)\n`;
-            if (piecesVertical > 0) message += `▪ *علبة 7×10 مجوز رأسي:* ${Number.isInteger(cartonsVertical) ? cartonsVertical : cartonsVertical.toFixed(1)} كرتونة (${piecesVertical} قطعة)\n`;
-            if (piecesHorizontal > 0) message += `▪ *علبة 7×10 مجوز أفقي:* ${Number.isInteger(cartonsHorizontal) ? cartonsHorizontal : cartonsHorizontal.toFixed(1)} كرتونة (${piecesHorizontal} قطعة)\n`;
-
-            message += `\n*إجمالي الكراتين:* ${Number.isInteger(totalCartons) ? totalCartons : totalCartons.toFixed(1)} كرتونة\n`;
-            message += `*إجمالي عدد القطع:* ${totalPieces} قطعة\n`;
-            if (clientName) message += `*الاسم / الشركة:* ${clientName}\n`;
-            if (clientCity) message += `*الموقع / المحافظة:* ${clientCity}\n`;
-            message += `\nيرجى موافاتنا بأفضل سعر جملة وموعد التسليم.`;
-
-            const encodedMessage = encodeURIComponent(message);
-            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
-        }
-
-        // معالجة نموذج طلب العينة وتحويله لرسالة واتساب منظمة
-        document.getElementById('sample-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('form-name').value.trim();
-            const phone = document.getElementById('form-phone').value.trim();
-            const role = document.getElementById('form-role').value;
-            const type = document.getElementById('form-type').value;
-            const notes = document.getElementById('form-notes').value.trim();
-
-            let msg = `السلام عليكم شركة *الماجيك بلاست*،\nلدي طلب من الموقع الإلكتروني:\n\n`;
-            msg += `▪ *الاسم:* ${name}\n`;
-            msg += `▪ *رقم التواصل:* ${phone}\n`;
-            msg += `▪ *الصفة:* ${role}\n`;
-            msg += `▪ *نوع الطلب:* ${type}\n`;
-            if (notes) msg += `▪ *ملاحظات:* ${notes}\n`;
-
-            showToast('جاري تحويل طلبك إلى واتساب المبيعات...');
-            setTimeout(() => {
-                window.open(`https://wa.me/201026657897?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-                this.reset();
-            }, 600);
-        });
-
-        // قائمة الموبايل
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
-
-        // دالة إظهار الإشعارات السريعة
-        function showToast(text) {
-            const toast = document.getElementById('toast-notification');
-            document.getElementById('toast-message').textContent = text;
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3000);
-        }
-
-        // التشغيل الابتدائي عند تحميل الصفحة
-        window.addEventListener('DOMContentLoaded', () => {
-            renderProducts('all');
-            updateOrderSummary();
-        });
-    </script>
+      const url = `https://wa.me/${selectedPhone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+  </script>
 </body>
 </html>
