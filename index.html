@@ -100,4 +100,705 @@
     .hero h1 {
       font-size: 2.1rem;
       font-weight: 900;
-      margin-bottom: 1rem
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 2px solid #fff;
+      color: #fff;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 3rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-visual {
+      background: #f1f5f9;
+      padding: 1.8rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.35);
+    }
+
+    .product-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-body h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .product-specs {
+      list-style: none;
+      margin: 0.8rem 0 1.2rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .product-specs li {
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .product-specs li strong {
+      color: var(--text-dark);
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .btn-calc {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .btn-calc:hover {
+      background: #334155;
+    }
+
+    /* Calculator Section */
+    .calculator-box {
+      background: #fff;
+      border-radius: 18px;
+      border: 2px solid var(--primary);
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .calc-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .calc-item h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+      color: var(--primary);
+    }
+
+    .calc-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .calc-price-tag {
+      color: var(--accent-hover);
+      font-weight: 800;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qty-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .qty-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .qty-input {
+      width: 100%;
+      height: 38px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .item-subtotal {
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    /* Invoice Summary */
+    .invoice-summary {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .summary-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .stat-box strong {
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    .stat-box.total-money strong {
+      color: #4ade80;
+      font-size: 1.65rem;
+    }
+
+    .whatsapp-order-btn {
+      background-color: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 0.95rem 1.8rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: 0.2s;
+    }
+
+    .whatsapp-order-btn:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .phone-selector {
+      margin-top: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .phone-selector label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: #f1f5f9;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2.5rem 5%;
+      margin-top: 3rem;
+    }
+
+    footer h3 {
+      color: #fff;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-phones {
+      margin: 1rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-phones a {
+      color: #fdba74;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.65rem; }
+      .invoice-summary { flex-direction: column; align-items: stretch; }
+      .whatsapp-order-btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">شركة <span>الماجيك بلاست</span></div>
+    <a href="#calculator" class="header-cta">احسب فاتورتك واطلب الآن</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">تصنيع مصري بمواصفات قياسية للتجار والمقاولين</div>
+    <h1>علب الكهرباء البلاستيكية 7×10<br>متانة عالية وتعبئة كراتين جاهزة للتوريد</h1>
+    <p>نقدم لتجار الأدوات الكهربائية وشركات المقاولات تشكيلة علب الماجيك 7×10 (مفرد، مجوز رأسي، مجوز أفقي) بخامات عالية التحمل وأسعار مصنع تنافسية.</p>
+    <div class="hero-btns">
+      <a href="#calculator" class="btn-primary">حاسبة الفاتورة وطلب الجملة</a>
+      <a href="#products" class="btn-outline">استعراض الأصناف والأسعار</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Products -->
+    <section id="products">
+      <div class="section-title">
+        <h2>منتجاتنا وأسعار الكراتين</h2>
+        <p>جميع الأصناف معبأة في كراتين كرتون مقوى محكمة الإغلاق لحماية البضاعة أثناء النقل والتخزين</p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Single Box -->
+        <div class="product-card">
+          <div class="product-visual">
+            <span class="price-badge">650 ج.م / كرتونة</span>
+            <svg width="110" height="110" viewBox="0 0 120 120">
+              <rect x="25" y="15" width="70" height="90" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="4"/>
+              <rect x="35" y="25" width="50" height="70" rx="4" fill="#334155"/>
+              <circle cx="60" cy="20" r="3" fill="#f97316"/>
+              <circle cx="60" cy="100" r="3" fill="#f97316"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <h3>علبة كهرباء 7×10 مفرد</h3>
+            <ul class="product-specs">
+              <li><span>التعبئة:</span> <strong>225 قطعة / كرتونة</strong></li>
+              <li><span>سعر الكرتونة:</span> <strong>650 ج.م</strong></li>
+              <li><span>متوسط سعر القطعة:</span> <strong>2.89 ج.م</strong></li>
+              <li><span>الخامة:</span> <strong>بولي بروبلين عالي التحمل</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button class="btn-calc" onclick="addCarton('single')">+ أضف كرتونة للفاتورة</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vertical Double Box -->
+        <div class="product-card">
+          <div class="product-visual">
+            <span class="price-badge">400 ج.م / كرتونة</span>
+            <svg width="110" height="110" viewBox="0 0 120 120">
+              <rect x="25" y="8" width="70" height="104" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="4"/>
+              <rect x="35" y="16" width="50" height="40" rx="4" fill="#334155"/>
+              <rect x="35" y="64" width="50" height="40" rx="4" fill="#334155"/>
+              <line x1="25" y1="60" x2="95" y2="60" stroke="#f97316" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <h3>علبة كهرباء 7×10 مجوز رأسي</h3>
+            <ul class="product-specs">
+              <li><span>التعبئة:</span> <strong>60 قطعة / كرتونة</strong></li>
+              <li><span>سعر الكرتونة:</span> <strong>400 ج.م</strong></li>
+              <li><span>متوسط سعر القطعة:</span> <strong>6.67 ج.م</strong></li>
+              <li><span>التصميم:</span> <strong>فتحتان رأسيتان متطابقتان</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button class="btn-calc" onclick="addCarton('vdouble')">+ أضف كرتونة للفاتورة</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal Double Box -->
+        <div class="product-card">
+          <div class="product-visual">
+            <span class="price-badge">450 ج.م / كرتونة</span>
+            <svg width="110" height="110" viewBox="0 0 120 120">
+              <rect x="8" y="25" width="104" height="70" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="4"/>
+              <rect x="16" y="35" width="40" height="50" rx="4" fill="#334155"/>
+              <rect x="64" y="35" width="40" height="50" rx="4" fill="#334155"/>
+              <line x1="60" y1="25" x2="60" y2="95" stroke="#f97316" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="product-body">
+            <h3>علبة كهرباء 7×10 مجوز أفقي</h3>
+            <ul class="product-specs">
+              <li><span>التعبئة:</span> <strong>60 قطعة / كرتونة</strong></li>
+              <li><span>سعر الكرتونة:</span> <strong>450 ج.م</strong></li>
+              <li><span>متوسط سعر القطعة:</span> <strong>7.50 ج.م</strong></li>
+              <li><span>التصميم:</span> <strong>فتحتان أفقيتان متجاورتان</strong></li>
+            </ul>
+            <div class="card-actions">
+              <button class="btn-calc" onclick="addCarton('hdouble')">+ أضف كرتونة للفاتورة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator" style="margin-top: 4rem;">
+      <div class="section-title">
+        <h2>حاسبة طلبات الجملة وإجمالي الفاتورة</h2>
+        <p>حدد عدد الكراتين المطلوبة من كل صنف ليظهر لك إجمالي القطع وقيمة الفاتورة فوراً</p>
+      </div>
+
+      <div class="calculator-box">
+        <div class="calc-grid">
+          <!-- Single -->
+          <div class="calc-item">
+            <h4>علبة 7×10 مفرد</h4>
+            <span class="calc-meta">الكرتونة 225 قطعة | <span class="calc-price-tag">650 ج.م</span></span>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('single', -1)">-</button>
+              <input type="number" id="qty-single" class="qty-input" value="0" min="0" oninput="updateInvoice()">
+              <button class="qty-btn" onclick="changeQty('single', 1)">+</button>
+            </div>
+            <div class="item-subtotal">
+              <span id="pieces-single">0 قطعة</span>
+              <span id="cost-single">0 ج.م</span>
+            </div>
+          </div>
+
+          <!-- Vertical Double -->
+          <div class="calc-item">
+            <h4>علبة 7×10 مجوز رأسي</h4>
+            <span class="calc-meta">الكرتونة 60 قطعة | <span class="calc-price-tag">400 ج.م</span></span>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('vdouble', -1)">-</button>
+              <input type="number" id="qty-vdouble" class="qty-input" value="0" min="0" oninput="updateInvoice()">
+              <button class="qty-btn" onclick="changeQty('vdouble', 1)">+</button>
+            </div>
+            <div class="item-subtotal">
+              <span id="pieces-vdouble">0 قطعة</span>
+              <span id="cost-vdouble">0 ج.م</span>
+            </div>
+          </div>
+
+          <!-- Horizontal Double -->
+          <div class="calc-item">
+            <h4>علبة 7×10 مجوز أفقي</h4>
+            <span class="calc-meta">الكرتونة 60 قطعة | <span class="calc-price-tag">450 ج.م</span></span>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="changeQty('hdouble', -1)">-</button>
+              <input type="number" id="qty-hdouble" class="qty-input" value="0" min="0" oninput="updateInvoice()">
+              <button class="qty-btn" onclick="changeQty('hdouble', 1)">+</button>
+            </div>
+            <div class="item-subtotal">
+              <span id="pieces-hdouble">0 قطعة</span>
+              <span id="cost-hdouble">0 ج.م</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="invoice-summary">
+          <div class="summary-stats">
+            <div class="stat-box">
+              <span>إجمالي الكراتين</span>
+              <strong id="total-cartons">0 كرتونة</strong>
+            </div>
+            <div class="stat-box">
+              <span>إجمالي عدد القطع</span>
+              <strong id="total-pieces">0 قطعة</strong>
+            </div>
+            <div class="stat-box total-money">
+              <span>إجمالي الفاتورة التقديري</span>
+              <strong id="total-amount">0 ج.م</strong>
+            </div>
+          </div>
+
+          <button class="whatsapp-order-btn" onclick="sendWhatsAppOrder()">
+            إرسال الفاتورة عبر واتساب
+          </button>
+        </div>
+
+        <div class="phone-selector">
+          <span>اختر مسؤول المبيعات للإرسال:</span>
+          <label><input type="radio" name="salesPhone" value="201026657897" checked> 01026657897 (مصطفى)</label>
+          <label><input type="radio" name="salesPhone" value="201126908281"> 01126908281 (محمد)</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section style="margin-top: 4rem;">
+      <div class="section-title">
+        <h2>لماذا يفضل التجار والمقاولون علب الماجيك بلاست؟</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>خامات مقاومة للكسر والصدمات</h3>
+          <p>تصنيع بتركيبات بوليمرية مدعمة تتحمل أعمال المحارة والتركيب دون تشقق أو انبعاج.</p>
+        </div>
+        <div class="feature-card">
+          <h3>مقاسات دقيقة 100%</h3>
+          <p>تطابق تام مع جميع أنواع الشاسيهات واللقم القياسية في السوق المصري.</p>
+        </div>
+        <div class="feature-card">
+          <h3>أماكن مسامير وفتحات مواسير محكمة</h3>
+          <p>فتحات جاهزة للتفريغ السريع لمواسير الكهرباء مع تثبيت قوي للشاسيه.</p>
+        </div>
+        <div class="feature-card">
+          <h3>تعبئة كراتين منظمة للتجار</h3>
+          <p>سهولة في الجرد والتحميل والتخزين بفضل التوحيد القياسي لعدد القطع داخل كل كرتونة.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h3>شركة الماجيك بلاست لتصنيع البلاستيك</h3>
+    <p>توريد مباشر من المصنع للتجار والموزعين وشركات المقاولات في جميع المحافظات</p>
+    <div class="footer-phones">
+      <a href="tel:01026657897">01026657897 (مصطفى)</a>
+      <a href="tel:01126908281">01126908281 (محمد)</a>
+    </div>
+    <p style="font-size: 0.82rem; color: #64748b; margin-top: 1rem;">© 2026 شركة الماجيك بلاست - جميع الحقوق محفوظة</p>
+  </footer>
+
+  <script>
+    const PRODUCTS = {
+      single: { name: 'علبة 7×10 مفرد', pack: 225, price: 650 },
+      vdouble: { name: 'علبة 7×10 مجوز رأسي', pack: 60, price: 400 },
+      hdouble: { name: 'علبة 7×10 مجوز أفقي', pack: 60, price: 450 }
+    };
+
+    function addCarton(type) {
+      changeQty(type, 1);
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function changeQty(type, delta) {
+      const input = document.getElementById('qty-' + type);
+      let val = parseInt(input.value) || 0;
+      val = Math.max(0, val + delta);
+      input.value = val;
+      updateInvoice();
+    }
+
+    function updateInvoice() {
+      let totalCartons = 0;
+      let totalPieces = 0;
+      let totalAmount = 0;
+
+      for (const key in PRODUCTS) {
+        const qty = Math.max(0, parseInt(document.getElementById('qty-' + key).value) || 0);
+        const pieces = qty * PRODUCTS[key].pack;
+        const cost = qty * PRODUCTS[key].price;
+
+        document.getElementById('pieces-' + key).textContent = pieces.toLocaleString('ar-EG') + ' قطعة';
+        document.getElementById('cost-' + key).textContent = cost.toLocaleString('ar-EG') + ' ج.م';
+
+        totalCartons += qty;
+        totalPieces += pieces;
+        totalAmount += cost;
+      }
+
+      document.getElementById('total-cartons').textContent = totalCartons.toLocaleString('ar-EG') + ' كرتونة';
+      document.getElementById('total-pieces').textContent = totalPieces.toLocaleString('ar-EG') + ' قطعة';
+      document.getElementById('total-amount').textContent = totalAmount.toLocaleString('ar-EG') + ' ج.م';
+    }
+
+    function sendWhatsAppOrder() {
+      const lines = [];
+      let totalCartons = 0;
+      let totalPieces = 0;
+      let totalAmount = 0;
+
+      for (const key in PRODUCTS) {
+        const qty = Math.max(0, parseInt(document.getElementById('qty-' + key).value) || 0);
+        if (qty > 0) {
+          const pieces = qty * PRODUCTS[key].pack;
+          const cost = qty * PRODUCTS[key].price;
+          totalCartons += qty;
+          totalPieces += pieces;
+          totalAmount += cost;
+          lines.push(`▪️ ${PRODUCTS[key].name}: ${qty} كرتونة (${pieces} قطعة) × ${PRODUCTS[key].price} ج.م = ${cost} ج.م`);
+        }
+      }
+
+      if (totalCartons === 0) {
+        alert('يرجى إدخال عدد الكراتين المطلوبة أولاً (كرتونة واحدة على الأقل).');
+        return;
+      }
+
+      const selectedPhone = document.querySelector('input[name="salesPhone"]:checked').value;
+      const message =
+        `السلام عليكم شركة الماجيك بلاست،\n` +
+        `أرغب في طلب وتوريد الكميات التالية من علب الكهرباء 7×10:\n\n` +
+        lines.join('\n') +
+        `\n\n━━━━━━━━━━━━━━\n` +
+        `📦 إجمالي الكراتين: ${totalCartons} كرتونة\n` +
+        `🔢 إجمالي عدد القطع: ${totalPieces} قطعة\n` +
+        `💰 *إجمالي الفاتورة: ${totalAmount.toLocaleString('en-US')} جنيه مصري*\n` +
+        `━━━━━━━━━━━━━━\n` +
+        `يرجى تأكيد الطلب وموعد التسليم.`;
+
+      const url = `https://wa.me/${selectedPhone}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
