@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>شركة الماجيك لتصنيع البلاستيك | علب الكهرباء البلاستيكية مصطفى و محمد</title>
+  <meta name="description" content="مصنع الماجيك لتصنيع البلاستيك: علب كهرباء 7×10 (مفرد، مجوز رأسي، مجوز أفقي) بالكرتونة لتجار الأدوات الكهربائية والمقاولين، بأسعار المصنع وتوريد لجميع المحافظات.">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="شركة الماجيك لتصنيع البلاستيك | علب كهرباء مصطفى و محمد">
+  <meta property="og:description" content="علب كهرباء 7×10 بالكرتونة بأسعار المصنع للتجار والمقاولين. احسب فاتورتك واطلب عبر واتساب.">
+  <meta property="og:image" content="https://mostafa-saper.github.io/elmajek-plast/og.jpg">
+  <meta property="og:url" content="https://mostafa-saper.github.io/elmajek-plast/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="logo.PNG">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -601,6 +610,40 @@
       border: 1px solid var(--border-gold);
     }
 
+    /* Product photos */
+    .product-visual { padding: 0; }
+    .product-visual img.product-photo {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 200;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      box-shadow: 0 6px 22px rgba(22, 163, 74, 0.45);
+      transition: 0.25s;
+    }
+
+    .wa-float:hover { background: var(--whatsapp-hover); transform: translateY(-2px); }
+
+    .fb-link {
+      color: var(--gold-light);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
     @media (max-width: 600px) {
       .hero h1 { font-size: 1.7rem; }
       .hero-logo-showcase img { max-width: 190px; }
@@ -625,7 +668,7 @@
 
   <section class="hero">
     <div class="hero-logo-showcase">
-      <img src="logo.PNG" alt="AL-MAGIC شركة الماجيك لصناعة البلاستيك">
+      <img src="logo.PNG" alt="شعار شركة الماجيك لتصنيع البلاستيك">
     </div>
     <br>
     <div class="hero-badge">تصنيع مصري بمواصفات صناعية للتجار والمقاولين</div>
@@ -634,6 +677,7 @@
     <div class="hero-btns">
       <a href="#calculator" class="btn-primary">حاسبة الفاتورة وطلب الجملة</a>
       <a href="#products" class="btn-outline">استعراض الأصناف والأسعار</a>
+      <a href="https://www.facebook.com/PUT_PAGE_LINK_HERE" class="btn-outline fb-btn" target="_blank" rel="noopener">تابعنا على فيسبوك</a>
     </div>
   </section>
 
@@ -650,12 +694,7 @@
         <div class="product-card">
           <div class="product-visual">
             <span class="price-badge">650 ج.م / كرتونة</span>
-            <svg width="115" height="115" viewBox="0 0 120 120">
-              <rect x="25" y="15" width="70" height="90" rx="8" fill="#090d16" stroke="#f59e0b" stroke-width="4"/>
-              <rect x="35" y="25" width="50" height="70" rx="4" fill="#1e293b"/>
-              <circle cx="60" cy="20" r="3" fill="#fbbf24"/>
-              <circle cx="60" cy="100" r="3" fill="#fbbf24"/>
-            </svg>
+            <img class="product-photo" src="single.jpg" alt="علبة كهرباء ماجيك 7×10 مفرد - مصطفى و محمد" loading="lazy">
           </div>
           <div class="product-body">
             <h3>علبة كهرباء 7×10 مفرد</h3>
@@ -675,12 +714,7 @@
         <div class="product-card">
           <div class="product-visual">
             <span class="price-badge">400 ج.م / كرتونة</span>
-            <svg width="115" height="115" viewBox="0 0 120 120">
-              <rect x="25" y="8" width="70" height="104" rx="8" fill="#090d16" stroke="#f59e0b" stroke-width="4"/>
-              <rect x="35" y="16" width="50" height="40" rx="4" fill="#1e293b"/>
-              <rect x="35" y="64" width="50" height="40" rx="4" fill="#1e293b"/>
-              <line x1="25" y1="60" x2="95" y2="60" stroke="#f59e0b" stroke-width="3"/>
-            </svg>
+            <img class="product-photo" src="vertical.jpg" alt="علبة كهرباء ماجيك 7×10 مجوز رأسي - مصطفى و محمد" loading="lazy">
           </div>
           <div class="product-body">
             <h3>علبة كهرباء 7×10 مجوز رأسي</h3>
@@ -700,12 +734,7 @@
         <div class="product-card">
           <div class="product-visual">
             <span class="price-badge">450 ج.م / كرتونة</span>
-            <svg width="115" height="115" viewBox="0 0 120 120">
-              <rect x="8" y="25" width="104" height="70" rx="8" fill="#090d16" stroke="#f59e0b" stroke-width="4"/>
-              <rect x="16" y="35" width="40" height="50" rx="4" fill="#1e293b"/>
-              <rect x="64" y="35" width="40" height="50" rx="4" fill="#1e293b"/>
-              <line x1="60" y1="25" x2="60" y2="95" stroke="#f59e0b" stroke-width="3"/>
-            </svg>
+            <img class="product-photo" src="horizontal.jpg" alt="علبة كهرباء ماجيك 7×10 مجوز أفقي - مصطفى و محمد" loading="lazy">
           </div>
           <div class="product-body">
             <h3>علبة كهرباء 7×10 مجوز أفقي</h3>
@@ -835,7 +864,7 @@
 
   <footer>
     <div class="footer-logo">
-      <img src="logo.PNG" alt="AL-MAGIC شركة الماجيك لصناعة البلاستيك">
+      <img src="logo.PNG" alt="شعار شركة الماجيك لتصنيع البلاستيك">
     </div>
     <h3>شركة الماجيك لتصنيع البلاستيك</h3>
     <p>توريد مباشر من المصنع للتجار والموزعين وشركات المقاولات في جميع المحافظات</p>
@@ -843,10 +872,21 @@
       <a href="tel:01026657897">01026657897 (مصطفى)</a>
       <a href="tel:01126908281">01126908281 (محمد)</a>
     </div>
+    <p><a href="https://www.facebook.com/PUT_PAGE_LINK_HERE" class="fb-link fb-btn" target="_blank" rel="noopener">صفحتنا على فيسبوك</a></p>
     <p style="font-size: 0.82rem; color: #475569; margin-top: 1.2rem;">© 2026 شركة الماجيك لتصنيع البلاستيك - جميع الحقوق محفوظة</p>
   </footer>
 
+  <a href="https://wa.me/201026657897?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%20%D8%B9%D9%84%D8%A8%20%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1" class="wa-float" target="_blank" rel="noopener">واتساب</a>
+
   <script>
+    // يخفي أزرار فيسبوك لحد ما يتحط لينك الصفحة الحقيقي
+    document.querySelectorAll('.fb-btn').forEach(function (el) {
+      if (el.getAttribute('href').indexOf('PUT_PAGE_LINK_HERE') !== -1) {
+        var p = el.tagName === 'A' && el.parentElement.tagName === 'P' ? el.parentElement : el;
+        p.style.display = 'none';
+      }
+    });
+
     const PRODUCTS = {
       single: { name: 'علبة 7×10 مفرد', pack: 225, price: 650 },
       vdouble: { name: 'علبة 7×10 مجوز رأسي', pack: 60, price: 400 },
