@@ -644,6 +644,28 @@
       font-weight: 800;
     }
 
+    /* Offers */
+    .offer-box {
+      background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 15px 40px var(--gold-glow);
+      margin-bottom: 4rem;
+    }
+    .offer-tag { display:inline-block; background: var(--gold); color:#090d16; font-weight:900; padding:0.3rem 1.2rem; border-radius:50px; font-size:0.9rem; margin-bottom:0.8rem; }
+    .offer-box h2 { font-size:1.7rem; font-weight:900; margin-bottom:0.4rem; }
+    .offer-box h2 span { color: var(--gold-light); }
+    .offer-contents { color: var(--text-muted); margin-bottom:1.2rem; }
+    .offer-price { display:flex; justify-content:center; align-items:center; gap:1.2rem; flex-wrap:wrap; margin-bottom:1.2rem; }
+    .offer-old { color:#94a3b8; text-decoration: line-through; font-size:1.4rem; font-weight:700; }
+    .offer-new { color: var(--gold-light); font-size:2.6rem; font-weight:900; text-shadow:0 0 20px var(--gold-glow); }
+    .offer-save { background: rgba(22,163,74,0.15); color:#4ade80; border:1px solid rgba(74,222,128,0.4); padding:0.3rem 1rem; border-radius:50px; font-weight:800; font-size:0.95rem; }
+    .offer-btn { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color:#090d16; border:none; padding:0.9rem 2.2rem; border-radius:12px; font-weight:900; font-size:1.05rem; cursor:pointer; transition:0.25s; }
+    .offer-btn:hover { transform: translateY(-2px); background: var(--gold-light); }
+    .offer-note { color: var(--text-muted); font-size:0.85rem; margin-top:0.9rem; }
+
     @media (max-width: 600px) {
       .hero h1 { font-size: 1.7rem; }
       .hero-logo-showcase img { max-width: 190px; }
@@ -682,6 +704,22 @@
   </section>
 
   <main class="container">
+    <!-- Offer -->
+    <section id="offers">
+      <div class="offer-box">
+        <span class="offer-tag">🎁 عرض الباقة</span>
+        <h2>باقة الماجيك <span>كرتونة من كل نوع</span></h2>
+        <p class="offer-contents">كرتونة مفرد (225 علبة) + كرتونة مجوز رأسي (60 علبة) + كرتونة مجوز أفقي (60 علبة)</p>
+        <div class="offer-price">
+          <span class="offer-old">1500 ج.م</span>
+          <span class="offer-new">1400 ج.م</span>
+          <span class="offer-save">وفّر 100 جنيه</span>
+        </div>
+        <button class="offer-btn" onclick="addBundle()">أضف الباقة للفاتورة</button>
+        <p class="offer-note">الخصم يتطبق تلقائياً على كل باقة كاملة في الحاسبة تحت.</p>
+      </div>
+    </section>
+
     <!-- Products -->
     <section id="products">
       <div class="section-title">
@@ -817,6 +855,10 @@
               <span>إجمالي عدد القطع</span>
               <strong id="total-pieces">0 قطعة</strong>
             </div>
+            <div class="stat-box" id="discount-box" style="display:none">
+              <span>خصم الباقة</span>
+              <strong id="total-discount" style="color:#4ade80">0 ج.م</strong>
+            </div>
             <div class="stat-box total-money">
               <span>إجمالي الفاتورة التقديري</span>
               <strong id="total-amount">0 ج.م</strong>
@@ -893,6 +935,32 @@
       hdouble: { name: 'علبة 7×10 مجوز أفقي', pack: 60, price: 450 }
     };
 
+    // إعدادات عرض الباقة (عدّل الأرقام من هنا)
+    const BUNDLE_PRICE = 1400;
+
+    function bundleInfo(q) {
+      const full = Object.keys(PRODUCTS).reduce((sum, k) => sum + PRODUCTS[k].price, 0);
+      const count = Math.min(q.single, q.vdouble, q.hdouble);
+      return { count: count, discount: count * (full - BUNDLE_PRICE) };
+    }
+
+    function getQty() {
+      const q = {};
+      for (const key in PRODUCTS) {
+        q[key] = Math.max(0, parseInt(document.getElementById('qty-' + key).value) || 0);
+      }
+      return q;
+    }
+
+    function addBundle() {
+      for (const key in PRODUCTS) {
+        const input = document.getElementById('qty-' + key);
+        input.value = (parseInt(input.value) || 0) + 1;
+      }
+      updateInvoice();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    }
+
     function addCarton(type) {
       changeQty(type, 1);
       document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
@@ -924,6 +992,11 @@
         totalAmount += cost;
       }
 
+      const b = bundleInfo(getQty());
+      totalAmount -= b.discount;
+      document.getElementById('discount-box').style.display = b.discount > 0 ? '' : 'none';
+      document.getElementById('total-discount').textContent = '- ' + b.discount.toLocaleString('ar-EG') + ' ج.م';
+
       document.getElementById('total-cartons').textContent = totalCartons.toLocaleString('ar-EG') + ' كرتونة';
       document.getElementById('total-pieces').textContent = totalPieces.toLocaleString('ar-EG') + ' قطعة';
       document.getElementById('total-amount').textContent = totalAmount.toLocaleString('ar-EG') + ' ج.م';
@@ -950,6 +1023,12 @@
       if (totalCartons === 0) {
         alert('يرجى إدخال عدد الكراتين المطلوبة أولاً (كرتونة واحدة على الأقل).');
         return;
+      }
+
+      const bundle = bundleInfo(getQty());
+      totalAmount -= bundle.discount;
+      if (bundle.count > 0) {
+        lines.push(`🎁 عرض الباقة (${bundle.count} باقة): خصم ${bundle.discount} ج.م`);
       }
 
       const selectedPhone = document.querySelector('input[name="salesPhone"]:checked').value;
