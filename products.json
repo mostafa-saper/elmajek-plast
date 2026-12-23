@@ -1,0 +1,38 @@
+{
+  "bundle": {
+    "enabled": true,
+    "price": 1400
+  },
+  "products": [
+    {
+      "id": "single",
+      "name": "علبة 7×10 مفرد",
+      "pack": 225,
+      "price": 650,
+      "image": "single.jpg",
+      "label": "الخامة",
+      "value": "بولي بروبلين عالي التحمل",
+      "inBundle": true
+    },
+    {
+      "id": "vdouble",
+      "name": "علبة 7×10 مجوز رأسي",
+      "pack": 60,
+      "price": 400,
+      "image": "horizontal.jpg",
+      "label": "التصميم",
+      "value": "فتحتان رأسيتان متطابقتان",
+      "inBundle": true
+    },
+    {
+      "id": "hdouble",
+      "name": "علبة 7×10 مجوز أفقي",
+      "pack": 60,
+      "price": 450,
+      "image": "vertical.jpg",
+      "label": "التصميم",
+      "value": "فتحتان أفقيتان متجاورتان",
+      "inBundle": true
+    }
+  ]
+}
